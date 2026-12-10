@@ -1,0 +1,63 @@
+<templateSet group="Xefy">
+    <template name="col" value="Column(scope, &quot;$CLASSES$&quot;, |s: Scope| {&#10;    $END$&#10;})"
+              description="Xefy Column composable"
+              toReformat="true"
+              toShortenFQNames="false">
+        <variable name="CLASSES" expression="" defaultValue="&quot;gap-3&quot;" alwaysStopAt="true" />
+        <context>
+            <option name="Xefy" value="true" />
+        </context>
+    </template>
+
+    <template name="row" value="Row(scope, &quot;$CLASSES$&quot;, |s: Scope| {&#10;    $END$&#10;})"
+              description="Xefy Row composable"
+              toReformat="true"
+              toShortenFQNames="false">
+        <variable name="CLASSES" expression="" defaultValue="&quot;gap-2 items-center&quot;" alwaysStopAt="true" />
+        <context>
+            <option name="Xefy" value="true" />
+        </context>
+    </template>
+
+    <template name="box" value="Box(scope, &quot;$CLASSES$&quot;, |s: Scope| {&#10;    $END$&#10;})"
+              description="Xefy Box composable"
+              toReformat="true"
+              toShortenFQNames="false">
+        <variable name="CLASSES" expression="" defaultValue="&quot;p-4&quot;" alwaysStopAt="true" />
+        <context>
+            <option name="Xefy" value="true" />
+        </context>
+    </template>
+
+    <template name="btn" value="if Button(scope, &quot;$LABEL$&quot;, &quot;$CLASSES$&quot;) {&#10;    $END$&#10;}"
+              description="Xefy Button composable"
+              toReformat="true"
+              toShortenFQNames="false">
+        <variable name="LABEL" expression="" defaultValue="&quot;Action&quot;" alwaysStopAt="true" />
+        <variable name="CLASSES" expression="" defaultValue="&quot;&quot;" alwaysStopAt="true" />
+        <context>
+            <option name="Xefy" value="true" />
+        </context>
+    </template>
+
+    <template name="txt" value="Text(scope, &quot;$TEXT$&quot;, &quot;$CLASSES$&quot;)$END$"
+              description="Xefy Text composable"
+              toReformat="true"
+              toShortenFQNames="false">
+        <variable name="TEXT" expression="" defaultValue="&quot;Hello&quot;" alwaysStopAt="true" />
+        <variable name="CLASSES" expression="" defaultValue="&quot;text-base&quot;" alwaysStopAt="true" />
+        <context>
+            <option name="Xefy" value="true" />
+        </context>
+    </template>
+
+    <template name="comp" value="fn $NAME$(scope: Scope) {&#10;    Column(scope, &quot;gap-3&quot;, |s: Scope| {&#10;        $END$&#10;    })&#10;}"
+              description="Xefy composable function"
+              toReformat="true"
+              toShortenFQNames="false">
+        <variable name="NAME" expression="" defaultValue="&quot;MyComposable&quot;" alwaysStopAt="true" />
+        <context>
+            <option name="Xefy" value="true" />
+        </context>
+    </template>
+</templateSet>

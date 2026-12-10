@@ -1,0 +1,1 @@
+{"protocol":1,"assets":[{"key":"assets/logo.png","kind":"file","file":"config.xf","line":15}],"strings":[{"key":"greeting","value":"Hello from Xefy","locale":"en","file":"i18n/en.xf","line":2},{"key":"open","value":"Open","locale":"en","file":"i18n/en.xf","line":3}]}

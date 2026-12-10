@@ -1,0 +1,119 @@
+<idea-plugin>
+    <id>io.xefy</id>
+    <name>Xefy</name>
+    <vendor url="https://xefy.org">Xefy</vendor>
+
+    <description><![CDATA[
+        <p>Support for the <a href="https://xefy.org">Xefy</a> UI framework in JetBrains IDEs:
+        <code>config.xf</code> and <code>i18n/*.xf</code> files, Tint class-string completion and hover,
+        colour swatches in the gutter, asset and <code>tr()</code> navigation, live templates,
+        and Xefy run/build/bundle configurations.</p>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends optional="true" config-file="xefy-prismio.xml">io.prismio</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- New Project | Xefy -->
+        <newProjectWizard.generator implementation="io.xefy.project.XefyNewProjectWizard"/>
+
+        <!-- Settings: Languages & Frameworks | Xefy -->
+        <projectConfigurable
+                parentId="language"
+                id="io.xefy.settings"
+                displayName="Xefy"
+                instance="io.xefy.sdk.XefySdkConfigurable"/>
+
+        <!-- Startup: project detection & default Run/Build/Bundle configurations -->
+        <postStartupActivity implementation="io.xefy.run.XefyStartupActivity"/>
+
+        <!-- Notifications -->
+        <notificationGroup id="Xefy" displayType="BALLOON"/>
+
+        <!-- config.xf & i18n/*.xf File Type & Language -->
+        <fileType
+                name="Xefy Config"
+                implementationClass="io.xefy.config.XfFileType"
+                fieldName="INSTANCE"
+                language="XefyConfig"
+                extensions="xf"
+                fileNames="config.xf"/>
+        <lang.parserDefinition
+                language="XefyConfig"
+                implementationClass="io.xefy.config.XfParserDefinition"/>
+        <lang.syntaxHighlighterFactory
+                language="XefyConfig"
+                implementationClass="io.xefy.config.XfSyntaxHighlighterFactory"/>
+        <colorSettingsPage implementation="io.xefy.config.XfColorSettingsPage"/>
+        <annotator
+                language="XefyConfig"
+                implementationClass="io.xefy.config.XfSemanticAnnotator"/>
+        <lang.commenter
+                language="XefyConfig"
+                implementationClass="io.xefy.config.XfCommenter"/>
+        <lang.braceMatcher
+                language="XefyConfig"
+                implementationClass="io.xefy.config.XfBraceMatcher"/>
+        <lang.quoteHandler
+                language="XefyConfig"
+                implementationClass="io.xefy.config.XfQuoteHandler"/>
+        <lang.foldingBuilder
+                language="XefyConfig"
+                implementationClass="io.xefy.config.XfFoldingBuilder"/>
+        <lang.psiStructureViewFactory
+                language="XefyConfig"
+                implementationClass="io.xefy.config.XfStructureViewFactory"/>
+        <lang.formatter
+                language="XefyConfig"
+                implementationClass="io.xefy.config.XfFormattingModelBuilder"/>
+        <completion.contributor
+                language="XefyConfig"
+                implementationClass="io.xefy.config.XfCompletionContributor"/>
+
+        <!-- xefy check diagnostics on .xf files -->
+        <externalAnnotator
+                language="XefyConfig"
+                implementationClass="io.xefy.config.XefyExternalAnnotator"/>
+
+        <gotoDeclarationHandler implementation="io.xefy.classes.XefyAssetAndStringGotoHandler"/>
+
+        <!-- Run configurations -->
+        <configurationType implementation="io.xefy.run.XefyRunConfigurationType"/>
+        <runConfigurationProducer implementation="io.xefy.run.XefyRunConfigurationProducer"/>
+
+        <!-- Live Templates & File Templates -->
+        <liveTemplateContext contextId="Xefy" implementation="io.xefy.project.XefyTemplateContext"/>
+        <defaultLiveTemplates file="/liveTemplates/Xefy.xml"/>
+        <internalFileTemplate name="XefyComposable"/>
+        <internalFileTemplate name="XefyScreen"/>
+    </extensions>
+
+    <actions>
+        <action
+                id="io.xefy.action.createComposable"
+                class="io.xefy.project.CreateXefyComposableAction"
+                text="Xefy Composable"
+                description="Create a new Xefy composable file"
+                icon="/icons/xefy.svg">
+            <add-to-group group-id="NewGroup" anchor="last"/>
+        </action>
+
+        <action
+                id="io.xefy.action.createScreen"
+                class="io.xefy.project.CreateXefyScreenAction"
+                text="Xefy Screen"
+                description="Create a new Xefy screen composable file"
+                icon="/icons/xefy.svg">
+            <add-to-group group-id="NewGroup" anchor="after" relative-to-action="io.xefy.action.createComposable"/>
+        </action>
+
+        <action
+                id="io.xefy.action.doctor"
+                class="io.xefy.run.XefyDoctorAction"
+                text="Xefy Doctor"
+                description="Run xefy doctor and show the SDK status"
+                icon="/icons/xefy.svg">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>

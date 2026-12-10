@@ -1,0 +1,8 @@
+import xefy.runtime
+import xefy.ui
+
+fn ${NAME}(scope: Scope) {
+    Column(scope, "p-4 gap-3", |s: Scope| {
+        Text(s, "${NAME}", "text-lg font-semibold")
+    })
+}

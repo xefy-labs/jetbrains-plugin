@@ -1,0 +1,30 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- xefy check diagnostics on .psm files -->
+        <externalAnnotator
+                language="Prismio"
+                implementationClass="io.xefy.config.XefyExternalAnnotator"/>
+
+        <!-- Class-string & asset/i18n intelligence in .psm files -->
+        <completion.contributor
+                language="Prismio"
+                implementationClass="io.xefy.classes.XefyClassCompletionContributor"/>
+        <completion.contributor
+                language="Prismio"
+                implementationClass="io.xefy.classes.XefyAssetAndStringCompletionContributor"/>
+        <lang.documentationProvider
+                language="Prismio"
+                implementationClass="io.xefy.classes.XefyClassDocumentationProvider"/>
+        <codeInsight.lineMarkerProvider
+                language="Prismio"
+                implementationClass="io.xefy.classes.XefyColorGutterProvider"/>
+        <intentionAction>
+            <language>Prismio</language>
+            <className>io.xefy.classes.XefySortClassesIntention</className>
+            <category>Xefy</category>
+        </intentionAction>
+        <runLineMarkerContributor
+                language="Prismio"
+                implementationClass="io.xefy.run.XefyRunLineMarkerContributor"/>
+    </extensions>
+</idea-plugin>

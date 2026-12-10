@@ -1,0 +1,17 @@
+import xefy.runtime
+import xefy.ui
+import xefy.ui_containers
+
+fn ${NAME}Screen(scope: Scope) {
+    Scaffold(
+        scope,
+        |s: Scope| { TopBar(s, "${NAME}") },
+        |s: Scope| {},
+        |s: Scope| {
+            Column(s, "p-6 gap-4", |cs: Scope| {
+                Text(cs, "${NAME}", "text-xl font-semibold")
+            })
+        },
+        |s: Scope| {}
+    )
+}
